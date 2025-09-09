@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 
-const secret = "12345678"; // Match this with your NextAuth config
+const secret = process.env.SECRET as string; // Match this with your NextAuth config
 
 export async function middleware(req: NextRequest) {
   const token = await getToken({ req, secret });
